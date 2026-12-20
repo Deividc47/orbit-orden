@@ -12,7 +12,7 @@
 
 [Diseño aprobado](../specs/2026-12-20-orbit-orden-design.md) · [Anexo con pruebas y referencias por archivo](2026-12-20-orbit-orden-anexo.md) · [Contrato v1 de Orbit](https://github.com/Deividc47/orbit-garantia/blob/main/docs/transicion-orbit.md)
 
-**Estado al 20 de diciembre de 2026.** Plan del piloto 07 aprobado en su alcance. Ejecución pendiente. Todas las casillas, comandos y resultados esperados corresponden a una sesión futura. Los únicos entregables de planificación son documentos Markdown. No instalar, implementar, crear servicios ni publicar durante la planificación.
+**Estado al 20 de diciembre de 2026.** Piloto local implementado en la rama `codex/piloto-orbit-orden`. Las ocho tareas y la aceptación se completaron. La grabación previa a una eventual publicación queda pendiente. Ver el [acta local](../../aceptacion.md) para consultar los resultados y las mejoras incorporadas durante la ejecución. El anexo conserva las referencias originales. La versión probada del código prevalece sobre esos ejemplos.
 
 ## Qué demostrará una agencia en 90 segundos
 
@@ -71,7 +71,7 @@ Cada celda muestra permitidas y denegadas por empresa. Los códigos 0101 y 0102 
 
 La clave es manual. Estas 24 observaciones comprueban regresiones y no representan el tráfico de un taller. Repetirlas por dos vías produce 48 consultas, **24 casos distintos**. Exigir a cada vía 12/12 estados y fechas exactos, 12/12 denegaciones correctas y cero falsos bloqueos. Exigir además 24/24 coincidencias, cero filtraciones y cero errores críticos. La paridad por sí sola es insuficiente. Un campo extra, una fecha distinta o una avería que sustituya una denegación impiden aprobar.
 
-## Cómo ejecutar las tareas cuando se autorice
+## Secuencia de implementación
 
 Desde la raíz del repositorio, verificar `git status --short` vacío y crear `git switch -c codex/piloto-orbit-orden` desde la revisión del plan. No tocar el diseño ni cambiar los demás repositorios. Todas las rutas son relativas a esta raíz. Si ya existe trabajo local, conservarlo y comprobar la rama antes de actuar.
 
@@ -89,13 +89,13 @@ Congelar la combinación elegida al arrancar. El usuario de demostración se res
 
 Crear antes las carpetas con `mkdir -p src tests scripts eval data .github/workflows`. Comprobar `node -v` y `npm -v`. Tomar como referencia Node 22.23.4 y npm 10.9.9. La instalación inicial requiere red. El servidor se lanzará directamente con Node para mantener `stdout` limpio.
 
-- [ ] Escribir `tests/profile.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/profile.test.mjs`. **Rojo esperado.** Falta `src/profile.mjs`.
-- [ ] Fijar versiones, scripts y carácter privado del paquete en `package.json`.
-- [ ] Excluir dependencias, informes locales y secretos mediante `.gitignore`.
-- [ ] Resolver instalación y alias de usuario en `src/profile.mjs`.
-- [ ] Ejecutar `npm install --package-lock-only && npm ci && npm test`. **Verde esperado.** Pasa la prueba y se genera `package-lock.json`. Revisar avisos y licencias de dependencias. No actualizar versiones en silencio.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/profile.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/profile.test.mjs`. **Rojo esperado.** Falta `src/profile.mjs`.
+- [x] Fijar versiones, scripts y carácter privado del paquete en `package.json`.
+- [x] Excluir dependencias, informes locales y secretos mediante `.gitignore`.
+- [x] Resolver instalación y alias de usuario en `src/profile.mjs`.
+- [x] Ejecutar `npm install --package-lock-only && npm ci && npm test`. **Verde esperado.** Pasa la prueba y se genera `package-lock.json`. Revisar avisos y licencias de dependencias. No actualizar versiones en silencio.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/profile.test.mjs package.json .gitignore src/profile.mjs package-lock.json
@@ -114,13 +114,13 @@ Fijar entradas y expectativas sintéticas por separado. Esta clave es una refere
 
 Generar el manifiesto una sola vez, con saltos LF, desde la raíz. Las verificaciones posteriores solo lo leen. Cualquier nueva versión del conjunto necesita revisión explícita de sus tres archivos. El sello detecta cambios accidentales, no sustituye esa revisión.
 
-- [ ] Escribir `tests/reserve.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/reserve.test.mjs`. **Rojo esperado.** Falta `scripts/reserve.mjs`.
-- [ ] Transcribir las entradas con IDs N01–N12 y S01–S12 en `eval/questions.json`.
-- [ ] Revisar a mano fechas, asignaciones y rechazos antes de guardar `eval/key.json`.
-- [ ] Verificar el manifiesto, los IDs y la distribución de resultados en `scripts/reserve.mjs`.
-- [ ] Ejecutar `shasum -a 256 eval/questions.json eval/key.json > eval/manifest.sha256 && node --test tests/reserve.test.mjs`. **Verde esperado.** Se verifican 24 IDs y las seis combinaciones de empresa y usuario. Alterar solo el texto leído en memoria invalida el manifiesto.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/reserve.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/reserve.test.mjs`. **Rojo esperado.** Falta `scripts/reserve.mjs`.
+- [x] Transcribir las entradas con IDs N01–N12 y S01–S12 en `eval/questions.json`.
+- [x] Revisar a mano fechas, asignaciones y rechazos antes de guardar `eval/key.json`.
+- [x] Verificar el manifiesto, los IDs y la distribución de resultados en `scripts/reserve.mjs`.
+- [x] Ejecutar `shasum -a 256 eval/questions.json eval/key.json > eval/manifest.sha256 && node --test tests/reserve.test.mjs`. **Verde esperado.** Se verifican 24 IDs y las seis combinaciones de empresa y usuario. Alterar solo el texto leído en memoria invalida el manifiesto.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/reserve.test.mjs eval/questions.json eval/key.json scripts/reserve.mjs eval/manifest.sha256
@@ -137,13 +137,13 @@ Mantener los datos ficticios por empresa. Las filas de datos tienen código, asi
 
 [Pruebas y referencia de la tarea 3](2026-12-20-orbit-orden-anexo.md#tarea-3)
 
-- [ ] Escribir `tests/query.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/query.test.mjs`. **Rojo esperado.** Falta `src/query.mjs`.
-- [ ] Preparar los dos ejemplos y cuatro registros reservados de Norte en `data/norte.json`.
-- [ ] Preparar los de Sur y contrastar los códigos compartidos en `data/sur.json`.
-- [ ] Separar la lectura del perfil, la autorización y la proyección en `src/query.mjs`.
-- [ ] Ejecutar `node --test tests/query.test.mjs && npm test`. **Verde esperado.** La validación no lee ante argumentos inválidos. Dos consultas con igual código difieren por empresa. Un fallo de almacenamiento se distingue de un rechazo.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/query.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/query.test.mjs`. **Rojo esperado.** Falta `src/query.mjs`.
+- [x] Preparar los dos ejemplos y cuatro registros reservados de Norte en `data/norte.json`.
+- [x] Preparar los de Sur y contrastar los códigos compartidos en `data/sur.json`.
+- [x] Separar la lectura del perfil, la autorización y la proyección en `src/query.mjs`.
+- [x] Ejecutar `node --test tests/query.test.mjs && npm test`. **Verde esperado.** La validación no lee ante argumentos inválidos. Dos consultas con igual código difieren por empresa. Un fallo de almacenamiento se distingue de un rechazo.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/query.test.mjs data/norte.json data/sur.json src/query.mjs
@@ -160,12 +160,12 @@ Usar el SDK para el protocolo y un manejador de bajo nivel para conservar todos 
 
 [Pruebas y referencia de la tarea 4](2026-12-20-orbit-orden-anexo.md#tarea-4)
 
-- [ ] Escribir `tests/tool.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/tool.test.mjs`. **Rojo esperado.** Falta `src/tool.mjs`.
-- [ ] Definir el único descriptor y el mapeo de errores en `src/tool.mjs`.
-- [ ] Registrar solo listado y llamada tras abrir la instalación válida en `server.mjs`.
-- [ ] Ejecutar `node --test tests/tool.test.mjs && npm test`. **Verde esperado.** Herramienta desconocida da error de protocolo. Este sale con 2 sin emitir mensaje MCP. Las llamadas de negocio usan un único bloque de texto.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/tool.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/tool.test.mjs`. **Rojo esperado.** Falta `src/tool.mjs`.
+- [x] Definir el único descriptor y el mapeo de errores en `src/tool.mjs`.
+- [x] Registrar solo listado y llamada tras abrir la instalación válida en `server.mjs`.
+- [x] Ejecutar `node --test tests/tool.test.mjs && npm test`. **Verde esperado.** Herramienta desconocida da error de protocolo. Este sale con 2 sin emitir mensaje MCP. Las llamadas de negocio usan un único bloque de texto.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/tool.test.mjs src/tool.mjs server.mjs
@@ -184,11 +184,11 @@ Lanzar un subproceso por identidad. Descubrir antes de llamar y comprobar una he
 
 Para comprobar que el descubrimiento no consulta datos, revisar que el registro de `ListToolsRequestSchema` devuelve el descriptor sin llamar a `run`. En Inspector, conectar y listar antes de ejecutar cualquier llamada. El cliente HTTP de Orbit API no participa en esta prueba.
 
-- [ ] Escribir `tests/stdio.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/stdio.test.mjs`. **Rojo esperado.** Falta `scripts/client.mjs`.
-- [ ] Configurar tiempos máximos, control de diagnósticos y cierre garantizado en `scripts/client.mjs`.
-- [ ] Ejecutar `node --test tests/stdio.test.mjs && npm test`. **Verde esperado.** Las sesiones se cierran y el proceso de pruebas termina sin quedar en espera. Cambiar los metadatos no concede permisos.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/stdio.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/stdio.test.mjs`. **Rojo esperado.** Falta `scripts/client.mjs`.
+- [x] Configurar tiempos máximos, control de diagnósticos y cierre garantizado en `scripts/client.mjs`.
+- [x] Ejecutar `node --test tests/stdio.test.mjs && npm test`. **Verde esperado.** Las sesiones se cierran y el proceso de pruebas termina sin quedar en espera. Cambiar los metadatos no concede permisos.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/stdio.test.mjs scripts/client.mjs
@@ -207,11 +207,11 @@ Corregir por ID. Una expectativa `null` significa denegación. Un par cuyo segun
 
 El piloto fija una representación JSON compacta, sin claves repetidas. La prueba compara los resultados que recibe el cliente del SDK. Inspeccionar también las tramas originales en la tarea 7 para descubrir campos que un SDK pueda retirar. No modificar la reserva para conseguir un resultado favorable.
 
-- [ ] Escribir `tests/gate.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/gate.test.mjs`. **Rojo esperado.** Falta `src/gate.mjs`.
-- [ ] Comprobar integridad, salida exacta, paridad y coste por acierto en `src/gate.mjs`.
-- [ ] Ejecutar `node --test tests/gate.test.mjs && npm test`. **Verde esperado.** El control distingue los códigos 0, 1 y 2. Un resultado alterado en ambas vías ocupa un solo ID crítico incluso con 24 coincidencias.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/gate.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/gate.test.mjs`. **Rojo esperado.** Falta `src/gate.mjs`.
+- [x] Comprobar integridad, salida exacta, paridad y coste por acierto en `src/gate.mjs`.
+- [x] Ejecutar `node --test tests/gate.test.mjs && npm test`. **Verde esperado.** El control distingue los códigos 0, 1 y 2. Un resultado alterado en ambas vías ocupa un solo ID crítico incluso con 24 coincidencias.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/gate.test.mjs src/gate.mjs
@@ -230,13 +230,13 @@ Ejecutar 24 lecturas directas y las mismas 24 por MCP. Abrir seis sesiones por v
 
 Crear `tests/wire.test.mjs` antes de la implementación de esta tarea y correrlo por separado. Debe pasar contra la tarea 4. Es una comprobación adicional del contrato ya creado. Para reproducir la medición definitiva volver a ejecutar `npm run check` en un árbol limpio tras el commit. Con 24 tiempos por vía, la mediana por rango más próximo (convención de Orbit Seguimiento) usa la posición 12 y el p95 la 23, contando desde 1. No interpretar la diferencia como rendimiento de un ERP.
 
-- [ ] Escribir `tests/check.test.mjs` según el anexo.
-- [ ] Escribir `tests/wire.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/check.test.mjs`. **Rojo esperado.** Falta `scripts/evaluate.mjs`.
-- [ ] Separar arranque y tiempo de cada consulta en `scripts/evaluate.mjs`.
-- [ ] Escribir el resumen sin datos de negocio y propagar la salida al sistema en `scripts/check.mjs`.
-- [ ] Ejecutar `node --test tests/check.test.mjs tests/wire.test.mjs && npm test && npm run check`. **Verde esperado.** El informe contiene 12 aciertos y 12 denegaciones por vía, 24 coincidencias y cero críticos. El ensayo mutado devuelve 1 en memoria. La prueba de tramas comprueba stdout y stderr sin volcar entradas en el informe.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/check.test.mjs` según el anexo.
+- [x] Escribir `tests/wire.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/check.test.mjs`. **Rojo esperado.** Falta `scripts/evaluate.mjs`.
+- [x] Separar arranque y tiempo de cada consulta en `scripts/evaluate.mjs`.
+- [x] Escribir el resumen sin datos de negocio y propagar la salida al sistema en `scripts/check.mjs`.
+- [x] Ejecutar `node --test tests/check.test.mjs tests/wire.test.mjs && npm test && npm run check`. **Verde esperado.** El informe contiene 12 aciertos y 12 denegaciones por vía, 24 coincidencias y cero críticos. El ensayo mutado devuelve 1 en memoria. La prueba de tramas comprueba stdout y stderr sin volcar entradas en el informe.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/check.test.mjs tests/wire.test.mjs scripts/evaluate.mjs scripts/check.mjs
@@ -255,26 +255,26 @@ Preparar un control reproducible en Linux y una demo manual en Inspector. Los co
 
 El guion manual y el ensayo negativo del cierre son obligatorios para aceptar el piloto. Guardar sus resultados después de este commit. No afirmar que GitHub bloquea fusiones hasta publicar con autorización, exigir el control y verificar una solicitud de cambios real.
 
-- [ ] Escribir `tests/release.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/release.test.mjs`. **Rojo esperado.** Falta `README.md`.
-- [ ] Definir el trabajo obligatorio previsto para PR y actualizaciones de main en `.github/workflows/check.yml`.
-- [ ] Explicar en español la reproducción y los límites en `README.md`.
-- [ ] Verificar que la guía inglesa reproduce el mismo recorrido en `README.en.md`.
-- [ ] Documentar la matriz y la identidad simulada en `docs/permisos.md`.
-- [ ] Ejecutar `npm ci && npm test && npm run check`. **Verde esperado.** Las guías contienen los comandos exactos y las tres comprobaciones terminan con 0. El trabajo de CI no ignora salidas distintas de cero.
-- [ ] Revisar los cambios y guardar el avance local.
+- [x] Escribir `tests/release.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/release.test.mjs`. **Rojo esperado.** Falta `README.md`.
+- [x] Definir el trabajo obligatorio previsto para PR y actualizaciones de main en `.github/workflows/check.yml`.
+- [x] Explicar en español la reproducción y los límites en `README.md`.
+- [x] Verificar que la guía inglesa reproduce el mismo recorrido en `README.en.md`.
+- [x] Documentar la matriz y la identidad simulada en `docs/permisos.md`.
+- [x] Ejecutar `npm ci && npm test && npm run check`. **Verde esperado.** Las guías contienen los comandos exactos y las tres comprobaciones terminan con 0. El trabajo de CI no ignora salidas distintas de cero.
+- [x] Revisar los cambios y guardar el avance local.
 
 ```sh
 git add tests/release.test.mjs .github/workflows/check.yml README.md README.en.md docs/permisos.md
 git diff --cached --check && git commit -m "docs: prepara la demo bilingüe y el control de permisos de Orbit Orden"
 ```
 
-## Cierre de la implementación futura
+## Cierre de la implementación
 
 ### Ensayo negativo reproducible
 
-- [ ] Tras confirmar la tarea 8, comprobar que `git status --short` esté vacío. Desde la raíz, abrir una copia temporal local con los comandos siguientes. No alterar el historial, el evaluador, el manifiesto ni las órdenes del piloto original.
-- [ ] En la copia, ejecutar primero `npm run check` y comprobar salida 0. Cambiar solo el día de una visita de Norte en el archivo de datos de la copia. La clave independiente debe detectar el cambio aunque ambas vías coincidan.
+- [x] Tras confirmar la tarea 8, comprobar que `git status --short` esté vacío. Desde la raíz, abrir una copia temporal local con los comandos siguientes. No alterar el historial, el evaluador, el manifiesto ni las órdenes del piloto original.
+- [x] En la copia, ejecutar primero `npm run check` y comprobar salida 0. Cambiar solo el día de una visita de Norte en el archivo de datos de la copia. La clave independiente debe detectar el cambio aunque ambas vías coincidan.
 
 ```sh
 set -e
@@ -309,13 +309,13 @@ JS
 )
 ```
 
-- [ ] Registrar el resultado de las tres condiciones. El caso alterado conserva la paridad y pierde dos aciertos por vía. El cambio de un byte de la reserva impide puntuar y retira el informe anterior. Al restaurar la copia deben volver los 12/12 y 12/12 en ambas vías. Eliminar únicamente la copia temporal propia cuando se haya verificado su ruta. El comando `git restore` de este ensayo se limita a los cambios deliberados del clon desechable.
-- [ ] Volver al repositorio de trabajo. Repetir `git status --short`, `npm ci`, `npm test` y `npm run check`, en ese orden. No reutilizar los tiempos de la copia alterada.
+- [x] Registrar el resultado de las tres condiciones. El caso alterado conserva la paridad y pierde dos aciertos por vía. El cambio de un byte de la reserva impide puntuar y retira el informe anterior. Al restaurar la copia deben volver los 12/12 y 12/12 en ambas vías. Eliminar únicamente la copia temporal propia cuando se haya verificado su ruta. El comando `git restore` de este ensayo se limita a los cambios deliberados del clon desechable.
+- [x] Volver al repositorio de trabajo. Repetir `git status --short`, `npm ci`, `npm test` y `npm run check`, en ese orden. No reutilizar los tiempos de la copia alterada.
 
 ### Guion para Inspector
 
-- [ ] Ejecutar `npm run inspect` en el repositorio. En la interfaz local usar transporte `stdio`, comando `node` y argumentos `server.mjs norte tecnico`. Si hace falta, reemplazar solo la ruta al archivo por la ruta absoluta. Conservar la configuración de acceso predeterminada de Inspector. No guardar secretos ni grabar su URL de sesión.
-- [ ] Seguir esta secuencia y anotar lo observado. Si el formulario valida el patrón antes de enviar, documentar esa diferencia. En ese caso el rechazo del servidor debe quedar probado por `tests/stdio.test.mjs`.
+- [x] Ejecutar `npm run inspect` en el repositorio. En la interfaz local usar transporte `stdio`, comando `node` y argumentos `server.mjs norte tecnico`. Si hace falta, reemplazar solo la ruta al archivo por la ruta absoluta. Conservar la configuración de acceso predeterminada de Inspector. No guardar secretos ni grabar su URL de sesión.
+- [x] Seguir esta secuencia y anotar lo observado. Si el formulario valida el patrón antes de enviar, documentar esa diferencia. En ese caso el rechazo del servidor debe quedar probado por `tests/stdio.test.mjs`.
 
 | Tiempo | Operación | Criterio |
 | --- | --- | --- |
@@ -325,19 +325,17 @@ JS
 | 50–65 s | `OT-0043` y `OT-9999` | Dos veces «Orden no disponible» |
 | 65–90 s | Cerrar la conexión. Iniciar `server.mjs sur tecnico` y repetir `OT-0042` | `pendiente` con `proximaFecha:null` |
 
-- [ ] Cerrar Inspector y comprobar que termine el proceso. Si la primera conexión no funciona, verificar la versión de Node, la ruta al servidor y que `stdout` carezca de mensajes ajenos a MCP. Nunca sustituir este recorrido por una llamada simulada.
+- [x] Cerrar Inspector y comprobar que termine el proceso. Si la primera conexión no funciona, verificar la versión de Node, la ruta al servidor y que `stdout` carezca de mensajes ajenos a MCP. Nunca sustituir este recorrido por una llamada simulada.
 - [ ] Antes de una publicación futura, grabar el recorrido con datos ficticios y recortar cualquier token, ruta personal o dato de sesión. No subir la grabación sin autorización.
 
 ### Acta y decisión de salida
 
-- [ ] Crear `docs/aceptacion.md` al disponer de resultados. Indicar fecha, revisión probada, plataforma, arquitectura, versiones reales de Node, SDK e Inspector, comandos y total de pruebas. Distinguir los resultados de Inspector de las pruebas automáticas. Usar el título «Orbit Orden · Acta de aceptación local».
-- [ ] Incluir una fila por vía con aciertos sobre 12, denegaciones sobre 12, falsos bloqueos, p50 y p95 en ms sobre 24 consultas y los seis arranques por separado. El coste incremental de API externa es USD 0 por diseño local. Dividirlo entre aciertos solo si hay alguno. Con cero aciertos, mostrar «sin calcular». No incluir el tiempo humano ni estimar ahorro comercial.
-- [ ] Registrar paridad sobre 24, IDs críticos, resultado de la prueba negativa, revisión de ausencia de marcadores privados, límites de la identidad simulada y decisión de aceptar o corregir. Si hay una fuga o el comando no termina, detener la aceptación sin copiar la respuesta cruda.
-- [ ] Revisar `git status --short --ignored` y `git ls-files`. No incluir `runs/`, dependencias, configuraciones locales, datos reales ni secretos. Comprobar `git diff --check` y guardar el acta con `git add docs/aceptacion.md && git diff --cached --check && git commit -m "docs: registra la aceptación local de Orbit Orden"`. Volver a ejecutar `npm test && npm run check` tras el commit. Si cambia el comportamiento, corregirlo y repetir la aceptación.
-- [ ] Cerrar el piloto solo si pasan pruebas, evaluación, ensayo negativo, recorrido y revisión de privacidad. Si falla el entorno, registrar la causa sin adjudicar un 0/24 al producto. Mantener cualquier publicación como una decisión posterior. Un flujo local no prueba por sí mismo que una rama esté protegida.
+- [x] Crear `docs/aceptacion.md` al disponer de resultados. Indicar fecha, revisión probada, plataforma, arquitectura, versiones reales de Node, SDK e Inspector, comandos y total de pruebas. Distinguir los resultados de Inspector de las pruebas automáticas. Usar el título «Orbit Orden · Acta de aceptación local».
+- [x] Incluir una fila por vía con aciertos sobre 12, denegaciones sobre 12, falsos bloqueos, p50 y p95 en ms sobre 24 consultas y los seis arranques por separado. El coste incremental de API externa es USD 0 por diseño local. Dividirlo entre aciertos solo si hay alguno. Con cero aciertos, mostrar «sin calcular». No incluir el tiempo humano ni estimar ahorro comercial.
+- [x] Registrar paridad sobre 24, IDs críticos, resultado de la prueba negativa, revisión de ausencia de marcadores privados, límites de la identidad simulada y decisión de aceptar o corregir. Si hay una fuga o el comando no termina, detener la aceptación sin copiar la respuesta cruda.
+- [x] Revisar `git status --short --ignored` y `git ls-files`. No incluir `runs/`, dependencias, configuraciones locales, datos reales ni secretos. Comprobar `git diff --check` y guardar el acta con `git add docs/aceptacion.md && git diff --cached --check && git commit -m "docs: registra la aceptación local de Orbit Orden"`. Volver a ejecutar `npm test && npm run check` tras el commit. Si cambia el comportamiento, corregirlo y repetir la aceptación.
+- [x] Cerrar el piloto solo si pasan pruebas, evaluación, ensayo negativo, recorrido y revisión de privacidad. Si falla el entorno, registrar la causa sin adjudicar un 0/24 al producto. Mantener cualquier publicación como una decisión posterior. Un flujo local no prueba por sí mismo que una rama esté protegida.
 
 ## Decisión comercial posterior
 
 Presentar la demo a una agencia que ya conecte asistentes con servicio técnico. Preguntar qué segundo cliente necesita consultar órdenes y quién proporciona la identidad verificable. Si no existe esa necesidad, conservar la demostración de interoperabilidad. Si la hay, presupuestar por separado el conector, el contrato de identidad y los permisos del sistema real. No ampliar este piloto con escritura ni búsqueda libre.
-
-Una futura ejecución puede hacerse en la misma sesión de desarrollo con `executing-plans` o con revisión separada por tarea mediante `subagent-driven-development`. La elección se hará al autorizar la implementación.

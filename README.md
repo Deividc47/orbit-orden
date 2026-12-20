@@ -1,6 +1,6 @@
 # Orbit Orden
 
-[English](README.en.md) · [Permisos por rol](docs/permisos.md) · [Diseño del piloto](docs/superpowers/specs/2026-12-20-orbit-orden-design.md)
+[English](README.en.md) · [Permisos por rol](docs/permisos.md) · [Resultados locales](docs/aceptacion.md) · [Diseño del piloto](docs/superpowers/specs/2026-12-20-orbit-orden-design.md)
 
 **¿Cuándo vuelven por la orden OT-0042?** En Norte, el técnico tiene una visita programada para el 15 de marzo. En Sur, el mismo código corresponde a una orden pendiente sin fecha. Orbit Orden consulta únicamente los datos de la empresa activa y devuelve dos campos, el estado y la próxima visita.
 

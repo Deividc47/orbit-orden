@@ -1,6 +1,6 @@
 # Orbit Orden
 
-[Español](README.md) · [Access matrix in Spanish](docs/permisos.md)
+[Español](README.md) · [Access matrix in Spanish](docs/permisos.md) · [Local results in Spanish](docs/aceptacion.md)
 
 **When is the next visit for OT-0042?** A technician at Norte sees a scheduled visit for March 15. At Sur, the same order number has no scheduled date. This local Orbit module scopes each request to one company and one user, then returns only status and next visit.
 
