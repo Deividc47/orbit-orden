@@ -12,7 +12,7 @@
 
 [Diseño aprobado](../specs/2026-12-20-orbit-orden-design.md) · [Anexo con pruebas y referencias por archivo](2026-12-20-orbit-orden-anexo.md) · [Contrato v1 de Orbit](https://github.com/Deividc47/orbit-garantia/blob/main/docs/transicion-orbit.md)
 
-**Estado al 20 de diciembre de 2026.** Piloto local implementado en la rama `codex/piloto-orbit-orden`. Las ocho tareas y la aceptación se completaron. La grabación previa a una eventual publicación queda pendiente. Ver el [acta local](../../aceptacion.md) para consultar los resultados y las mejoras incorporadas durante la ejecución. El anexo conserva las referencias originales. La versión probada del código prevalece sobre esos ejemplos.
+**Estado al 20 de diciembre de 2026.** Piloto local implementado en la rama `codex/piloto-orbit-orden`. Las ocho tareas y la aceptación se completaron. El recorrido de 90 segundos se grabó localmente con datos ficticios. El vídeo se mantiene fuera del repositorio público. Ver el [acta local](../../aceptacion.md) para consultar los resultados y las mejoras incorporadas durante la ejecución. El anexo conserva las referencias originales. La versión probada del código prevalece sobre esos ejemplos.
 
 ## Qué demostrará una agencia en 90 segundos
 
@@ -326,7 +326,7 @@ JS
 | 65–90 s | Cerrar la conexión. Iniciar `server.mjs sur tecnico` y repetir `OT-0042` | `pendiente` con `proximaFecha:null` |
 
 - [x] Cerrar Inspector y comprobar que termine el proceso. Si la primera conexión no funciona, verificar la versión de Node, la ruta al servidor y que `stdout` carezca de mensajes ajenos a MCP. Nunca sustituir este recorrido por una llamada simulada.
-- [ ] Antes de una publicación futura, grabar el recorrido con datos ficticios y recortar cualquier token, ruta personal o dato de sesión. No subir la grabación sin autorización.
+- [x] Grabar el recorrido local con datos ficticios en una ventana sin barra de direcciones ni rutas privadas y conservarlo fuera de Git.
 
 ### Acta y decisión de salida
 

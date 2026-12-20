@@ -4,9 +4,9 @@
 
 **Read-only MCP server for field service orders.** Its single tool checks company and user permissions before returning order status and the next scheduled visit.
 
-**When is the next visit for OT-0042?** A technician at Norte sees a scheduled visit for March 15. At Sur, the same order number has no scheduled date. This local Orbit module scopes each request to one company and one user, then returns only status and next visit.
+**When is the next visit for OT-0042?** A technician at Norte sees a scheduled visit for March 15. At Sur, the same order number has no scheduled date. A technician asking for another person’s order receives the same response as for a missing order.
 
-The server exposes a single read-only MCP tool called `consultar_orden` over stdio. This pilot uses the official MCP Inspector with fictional service orders and simulated identities. It requires no model or API keys.
+The tool `consultar_orden` runs over stdio. This pilot uses the official MCP Inspector with fictional service orders and simulated identities. It requires no model or API keys.
 
 ![Norte technician checking a scheduled visit in MCP Inspector](docs/inspector.png)
 
@@ -19,6 +19,10 @@ The server exposes a single read-only MCP tool called `consultar_orden` over std
 | False denials | 0 | 0 |
 
 Both paths agreed on **24/24 cases**. The [evaluator](src/gate.mjs) also scored each path against a separate [answer key](eval/key.json) to catch mistakes shared by both paths.
+
+### When both paths agree on the wrong answer
+
+[Pull request #1](https://github.com/Deividc47/orbit-orden/pull/1) deliberately assigned the fictional order `OT-0112` to the wrong technician. Both paths still agreed on 24/24 cases, but they denied only 11 of the 12 requests that should have been refused. The [required check](https://github.com/Deividc47/orbit-orden/actions/runs/50692481194/job/156422678103) flagged `N10` and GitHub blocked the merge. The test PR was closed without changing the [passing baseline](https://github.com/Deividc47/orbit-orden/actions/runs/50692436756). Branch protection applies to administrators too.
 
 ## First request
 
