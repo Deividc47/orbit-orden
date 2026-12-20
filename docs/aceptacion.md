@@ -1,4 +1,4 @@
-# Orbit Orden · Acta de aceptación local
+# Orbit Orden · Aceptación local y verificación en GitHub
 
 20 de diciembre de 2026 · Revisión `1746bf6` · macOS arm64 · Node.js 22.23.4 · npm 10.9.9 · SDK MCP 1.32.1 · Inspector 2.20.0 · Zod 4.6.7
 
@@ -34,6 +34,17 @@ Los tiempos de consulta corresponden a las posiciones 12 y 23 de las 24 duracion
 | Restaurar la muestra | Volvieron 12/12 respuestas exactas y 12/12 denegaciones por vía. Sin cambios en el clon |
 
 Se retiró la copia temporal. El control está configurado en el [flujo de CI](../.github/workflows/check.yml).
+
+## Protección de main verificada en GitHub
+
+El control **Orbit Orden / Permisos** es obligatorio en `main`. GitHub exige una solicitud de cambios actualizada con la rama base y el resultado de GitHub Actions. La regla también se aplica a administradores. No exige una segunda persona para aprobar. Los envíos forzados y la eliminación de la rama están deshabilitados.
+
+| Evidencia | Resultado |
+| --- | --- |
+| [Referencia publicada · 5547951](https://github.com/Deividc47/orbit-orden/actions/runs/50692436756) | 21 pruebas aprobadas, 12/12 aciertos y 12/12 denegaciones en cada vía, paridad de 24/24 y demo de Inspector CLI correcta |
+| [Cambio controlado · 255f1f4](https://github.com/Deividc47/orbit-orden/pull/1/files) | Solo cambió el técnico asignado a `OT-0112` en los datos sintéticos de Norte. La clave, las pruebas y el flujo se conservaron intactos |
+| [Evaluación fallida](https://github.com/Deividc47/orbit-orden/actions/runs/50692481194/job/156422678103) | Ambas vías conservaron 12/12 consultas correctas y 24/24 de paridad. Las denegaciones bajaron a 11/12 por vía. El caso `N10` generó la salida 1 |
+| [Solicitud #1](https://github.com/Deividc47/orbit-orden/pull/1) | Antes del cierre, GitHub informó `isDraft=false`, `mergeable=MERGEABLE`, `mergeStateStatus=BLOCKED` y `FAILURE` en el control obligatorio. Se cerró sin fusionarla y se eliminó su rama temporal |
 
 ## Recorrido de Inspector
 

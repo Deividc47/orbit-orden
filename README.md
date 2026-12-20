@@ -18,6 +18,10 @@
 
 Las dos vías coincidieron en **24/24 casos**. Cada respuesta también se cotejó con una [clave independiente](eval/key.json). Así se detecta una fecha equivocada incluso cuando las dos vías devuelven el mismo error.
 
+### Un acceso indebido que ambas vías permitieron
+
+En la [prueba controlada #1](https://github.com/Deividc47/orbit-orden/pull/1) simulamos una asignación incorrecta que dio al técnico de Norte acceso a la orden ficticia `OT-0112`. Las dos vías coincidieron en los 24 casos, pero solo denegaron 11 de las 12 consultas que debían rechazar. El [control obligatorio de GitHub Actions](https://github.com/Deividc47/orbit-orden/actions/runs/50692481194/job/156422678103) identificó el caso `N10` y GitHub bloqueó la fusión. Cerramos la propuesta sin afectar a [la versión aprobada](https://github.com/Deividc47/orbit-orden/actions/runs/50692436756).
+
 ## Primera consulta
 
 Necesitas Git, npm y Node.js 22.23.4. La instalación inicial puede requerir conexión. La demo usa MCP Inspector y funciona sin claves de IA.
@@ -72,6 +76,7 @@ npm run check
 ```
 
 - [GitHub Actions](.github/workflows/check.yml) ejecuta la evaluación y las pruebas para cada solicitud de cambios a `main` y cada actualización de la rama.
+- La protección de `main` exige una solicitud de cambios actualizada con la rama base y el control **Orbit Orden / Permisos** aprobado, incluso para administradores.
 - El [evaluador](src/gate.mjs) exige los 24 resultados correctos en cada vía, paridad total y cero campos adicionales. Los [casos de prueba](eval/questions.json) incluyen dos empresas, tres roles y códigos repetidos.
 - `runs/orden.json` registra aciertos, denegaciones, falsos bloqueos, tiempos y coste de API externa. La salida del comando es `0` al aprobar, `1` por regresión o fuga y `2` por ejecución incompleta. Un diagnóstico inesperado puede impedir que se genere el informe.
 
