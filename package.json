@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "check": "node scripts/check.mjs",
-    "inspect": "mcp-inspector"
+    "inspect": "mcp-inspector",
+    "demo": "mcp-inspector --cli node server.mjs norte tecnico --method tools/call --tool-name consultar_orden --tool-arg codigo=OT-0042"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.1",
