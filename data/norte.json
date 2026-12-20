@@ -4,5 +4,5 @@
   ["OT-0101","u2","programada","2027-04-01"],
   ["OT-0102","u4","pendiente",null],
   ["OT-0111","u2","programada","2027-04-03"],
-  ["OT-0112","u4","cerrada",null]
+  ["OT-0112","u2","cerrada",null]
 ]
