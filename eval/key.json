@@ -1,0 +1,10 @@
+{
+  "N01":["programada","2027-04-01"], "N02":["pendiente",null],
+  "N03":["programada","2027-04-03"], "N04":["cerrada",null],
+  "N05":null, "N06":null, "N07":["programada","2027-04-01"],
+  "N08":["programada","2027-04-03"], "N09":null, "N10":null, "N11":null, "N12":null,
+  "S01":["pendiente",null], "S02":["programada","2027-05-02"],
+  "S03":["cerrada",null], "S04":["programada","2027-05-04"],
+  "S05":null, "S06":null, "S07":["pendiente",null],
+  "S08":["cerrada",null], "S09":null, "S10":null, "S11":null, "S12":null
+}
