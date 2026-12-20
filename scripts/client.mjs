@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { fileURLToPath } from 'node:url'
@@ -10,10 +11,10 @@ export async function connect(args) {
     stderr: 'pipe',
     args: [fileURLToPath(new URL('../server.mjs', import.meta.url)), ...args],
   })
-  let dirty = false,
+  let diagnostic = '',
     failed = false
-  transport.stderr.on('data', () => {
-    dirty = true
+  transport.stderr.on('data', (chunk) => {
+    if (diagnostic.length < 64) diagnostic += chunk.toString().slice(0, 64)
   })
   client.onerror = () => {
     failed = true
@@ -21,7 +22,8 @@ export async function connect(args) {
   const opts = { timeout: 5000 }
   async function close() {
     await client.close()
-    if (dirty) throw Object.assign(Error('Diagnóstico inesperado'), { privacy: true })
+    if (diagnostic === 'Inicio no disponible\n') throw Error('Inicio incompleto')
+    if (diagnostic) throw Object.assign(Error('Diagnóstico inesperado'), { privacy: true })
     if (failed) throw Error('Error de transporte')
   }
   try {
@@ -30,7 +32,7 @@ export async function connect(args) {
     if (!isDeepStrictEqual(list, { tools: [tool] })) throw Error('Catálogo inesperado')
     return {
       ask: (args, meta = {}, name = 'consultar_orden') =>
-        client.callTool({ name, arguments: args, _meta: meta }, undefined, opts),
+        client.callTool({ name, arguments: args, _meta: meta }, z.unknown(), opts),
       close,
     }
   } catch (e) {

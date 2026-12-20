@@ -40,3 +40,19 @@ test('Sur no recibe datos de Norte', async () => {
     await c.close()
   }
 })
+
+test('una propiedad adicional que el SDK podría descartar invalida la consulta', async () => {
+  const c = await connect(['norte', 'tecnico'])
+  try {
+    const input = JSON.parse('{"codigo":"OT-0042","__proto__":"x"}')
+    assert.deepEqual(await c.ask(input), {
+      isError: true,
+      content: [{ type: 'text', text: 'Código inválido. Usa OT-0000' }],
+    })
+  } finally {
+    await c.close()
+  }
+})
+test('un módulo inactivo es un inicio incompleto', async () => {
+  await assert.rejects(connect(['este', 'tecnico']), (e) => !e.privacy)
+})
