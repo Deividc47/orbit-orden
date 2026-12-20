@@ -33,7 +33,7 @@ Los tiempos de consulta corresponden a las posiciones 12 y 23 de las 24 duracion
 | Restaurar la fecha y añadir un salto de línea a las preguntas | Salida 2 por integridad. Se retiró el informe anterior y no se generó otro |
 | Restaurar la muestra | Volvieron 12/12 respuestas exactas y 12/12 denegaciones por vía. Sin cambios en el clon |
 
-Se retiró la copia temporal. El control está configurado en el [flujo de CI](../.github/workflows/check.yml). No se ha publicado el proyecto ni verificado protección de ramas en GitHub.
+Se retiró la copia temporal. El control está configurado en el [flujo de CI](../.github/workflows/check.yml).
 
 ## Recorrido de Inspector
 

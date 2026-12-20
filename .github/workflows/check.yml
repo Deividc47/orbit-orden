@@ -20,5 +20,24 @@ jobs:
           node-version: 22.23.4
           package-manager-cache: false
       - run: npm ci
-      - run: npm test
-      - run: npm run check
+      - name: Evaluar permisos y paridad
+        run: npm run check
+      - name: Resumir la evaluación
+        if: always() && hashFiles('runs/orden.json') != ''
+        run: |
+          node --input-type=module >> "$GITHUB_STEP_SUMMARY" <<'NODE'
+          import { readFileSync } from 'node:fs'
+          const r = JSON.parse(readFileSync('runs/orden.json', 'utf8'))
+          console.log('## Orbit Orden · Permisos')
+          console.log('| Vía | Exactas | Denegadas correctamente | Falsos bloqueos |')
+          console.log('| --- | ---: | ---: | ---: |')
+          for (const [name, row] of [['Directa', r.direct], ['MCP', r.mcp]]) {
+            console.log('|', name, '|', row.hits + '/12 |', row.denied + '/12 |', row.falseBlocks, '|')
+          }
+          console.log('\nParidad', r.parity + '/24')
+          console.log('\nCasos críticos', r.critical.join(', ') || 'ninguno')
+          NODE
+      - name: Probar el servicio y las tramas originales
+        run: npm test
+      - name: Comprobar la demo con Inspector CLI
+        run: npm run demo
