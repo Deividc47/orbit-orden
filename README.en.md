@@ -1,5 +1,17 @@
 # Orbit Orden
 
+## Web pilot 1.0
+
+[Try in English](https://orbit-orden-dc.vercel.app/?lang=en) · [Demo en español](https://orbit-orden-dc.vercel.app/?lang=es) · [Open in the Orbi Suite service case](https://orbi-suite-dc.vercel.app/tools/orbit-orden/?lang=en)
+
+Look up OT-0042 in North and South. Switch to Sales to see the access restriction. Sample records are public and roles are simulated in the web UI. Use the local MCP server to test real permissions.
+
+Use fictional data. Each domain keeps its own results in the browser. To combine all six summaries and download the case as JSON, open the tool inside Orbi Suite.
+
+Build with Node.js 22.23.4, `npm ci` and `npm run build:web`. Deploy only `dist-web/`. Run `npm test` to verify the rules. The guide below covers the full local installation.
+
+<img src="docs/web-1-en.png" alt="Orbit Orden web pilot" width="340">
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-orden/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-orden/actions/workflows/check.yml) · [Español](README.md) · [Access matrix in Spanish](docs/permisos.md) · [Local results in Spanish](docs/aceptacion.md)
 
 **Read-only MCP server for field service orders.** Its single tool checks company and user permissions before returning order status and the next scheduled visit.
