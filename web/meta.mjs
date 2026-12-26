@@ -1,0 +1,1 @@
+export const app=["orbit-orden", "Orbit Orden", "Consulta el estado de una orden.", "Check a work order.", "Comprueba la próxima visita según la empresa y el rol de quien consulta.", "Look up the next visit based on the company and the role of the person asking.", "M6 3h9l4 4v4M5 3v18h6M9 8h4m-4 4h2m6 1a4 4 0 1 0 0 8 4 4 0 1 0 0-8m3 7 2 2", "#4e50ae"]

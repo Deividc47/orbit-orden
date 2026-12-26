@@ -1,5 +1,17 @@
 # Orbit Orden
 
+## Piloto web 1.0
+
+[Probar en español](https://orbit-orden-dc.vercel.app/?lang=es) · [English demo](https://orbit-orden-dc.vercel.app/?lang=en) · [Usar en el expediente de Orbi Suite](https://orbi-suite-dc.vercel.app/tools/orbit-orden/?lang=es)
+
+Consulta OT-0042 en Norte y en Sur. Cambia al perfil de ventas para comprobar la restricción de la vista. Los registros de ejemplo son públicos y los roles se simulan en la web. Para comprobar permisos reales utiliza el servidor MCP local.
+
+Usa datos ficticios. Cada dominio guarda sus propios resultados en el navegador. Para reunir los seis resúmenes y descargar el expediente JSON, abre la herramienta dentro de Orbi Suite.
+
+Compila con Node.js 22.23.4, `npm ci` y `npm run build:web`. Publica únicamente `dist-web/`. Para comprobar las reglas, ejecuta `npm test`. La guía de abajo describe la instalación local completa.
+
+![Piloto web de Orbit Orden](docs/web-1-es.png)
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-orden/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-orden/actions/workflows/check.yml) · [English](README.en.md) · [Demo](#primera-consulta) · [Permisos](docs/permisos.md) · [Resultados](docs/aceptacion.md)
 
 **Servidor MCP de solo lectura para consultar órdenes de servicio técnico.** Expone una herramienta, `consultar_orden`, que devuelve el estado y la próxima visita. El servidor comprueba la empresa y los permisos del usuario en cada consulta.
